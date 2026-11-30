@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AffiliateController as AdminAffiliateController;
 use App\Http\Controllers\Admin\AssistantConversationController;
 use App\Http\Controllers\Admin\AssistantHandoffController;
+use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\ChatGroupController as AdminChatGroupController;
 use App\Http\Controllers\Admin\ConsultationAvailabilityController;
 use App\Http\Controllers\Admin\ConsultationController as AdminConsultationController;
@@ -280,6 +281,12 @@ Route::middleware(['auth', 'admin', 'staff-2fa'])->prefix('admin')->name('admin.
     Route::delete('codes-promo/{promoCode}', [PromoCodeController::class, 'destroy'])->name('promo-codes.destroy');
     Route::get('exports', [ExportController::class, 'index'])->name('exports.index');
     Route::get('exports/{type}', [ExportController::class, 'download'])->name('exports.download');
+
+    // Sauvegarde complète (base de données et fichiers), avant un changement d'hébergement
+    Route::get('sauvegarde', [BackupController::class, 'index'])->name('backup.index');
+    Route::post('sauvegarde', [BackupController::class, 'confirm'])->middleware('throttle:6,1')->name('backup.confirm');
+    Route::get('sauvegarde/base-de-donnees', [BackupController::class, 'database'])->name('backup.database');
+    Route::get('sauvegarde/fichiers/{area}/{part}', [BackupController::class, 'files'])->whereNumber('part')->name('backup.files');
 
     // Formations (prix, textes, image, bonus) et élèves (fiche, accès manuel)
     Route::get('formations', [AdminFormationController::class, 'index'])->name('formations.index');

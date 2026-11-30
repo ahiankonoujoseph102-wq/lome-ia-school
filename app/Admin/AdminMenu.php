@@ -62,6 +62,7 @@ class AdminMenu
             ['label' => 'Réglages', 'icon' => 'cog-6-tooth', 'links' => [
                 ['label' => 'Réglages du site', 'route' => 'admin.settings.index', 'icon' => 'cog-6-tooth', 'active' => ['admin.settings.*']],
                 ['label' => 'Témoignages', 'route' => 'admin.testimonials.index', 'icon' => 'chat-bubble-bottom-center-text', 'active' => ['admin.testimonials.*']],
+                ['label' => 'Sauvegarde complète', 'route' => 'admin.backup.index', 'icon' => 'circle-stack', 'active' => ['admin.backup.*']],
                 ['label' => 'Journal d\'activité', 'route' => 'admin.activity.index', 'icon' => 'clipboard-document-list', 'active' => ['admin.activity.*']],
             ]],
         ];
