@@ -45,6 +45,8 @@ enum AdminAction: string
     case ScholarshipValidated = 'scholarship_validated';
     case ScholarshipRefused = 'scholarship_refused';
     case ScholarshipRefunded = 'scholarship_refunded';
+    case BackupOpened = 'backup_opened';
+    case BackupDownloaded = 'backup_downloaded';
 
     public function label(): string
     {
@@ -87,6 +89,8 @@ enum AdminAction: string
             self::ScholarshipValidated => 'Bourse : candidature validée',
             self::ScholarshipRefused => 'Bourse : candidature refusée',
             self::ScholarshipRefunded => 'Bourse : remboursement effectué',
+            self::BackupOpened => 'Sauvegarde complète ouverte',
+            self::BackupDownloaded => 'Sauvegarde téléchargée',
         };
     }
 
@@ -95,6 +99,6 @@ enum AdminAction: string
      */
     public function isSensitive(): bool
     {
-        return in_array($this, [self::PaymentMethodsUpdated, self::AffiliateSettingsUpdated, self::RoleChanged], true);
+        return in_array($this, [self::PaymentMethodsUpdated, self::AffiliateSettingsUpdated, self::RoleChanged, self::BackupOpened], true);
     }
 }
